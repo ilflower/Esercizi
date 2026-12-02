@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina 2 - Risultati</title>
+</head>
+<body>
+    <h2>Elenco Anagrafica Salvata</h2>
+    <ul id="listaRisultati"></ul>
+    <br>
+    <button onclick="cancellaTutto()">Svuota elenco</button>
+    <br><br>
+    <a href="pagina1.html">&larr; Torna alla Pagina 1</a>
+    <script>
+        let testoSalvato = localStorage.getItem("datiSalvati");
+        let anagrafica = JSON.parse(testoSalvato) || [];
+        let listaHTML = document.getElementById("listaRisultati");
+        for (let i = 0; i < anagrafica.length; i++) {
+            listaHTML.innerHTML += "<li>" + anagrafica[i] + "</li>";
+        }
+        function cancellaTutto() {
+            localStorage.removeItem("datiSalvati");
+            listaHTML.innerHTML = "";
+            alert("Dati cancellati!");
+        }
+    </script>
+</body>
+</html>
