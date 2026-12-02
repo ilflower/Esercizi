@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina 1 - Inserimento</title>
+</head>
+<body>
+    <h2>Inserisci i dati nell'anagrafica</h2>
+    <input type="text" id="campoInput" placeholder="Scrivi nome e cognome">
+    <button onclick="aggiungiDato()">Aggiungi all'elenco</button>
+    <p id="messaggio"></p>
+    <br>
+    <a href="pagina2.html">Vai alla Pagina 2 per vedere i risultati &rarr;</a>
+    <script>
+        let anagrafica = [];
+        function aggiungiDato() {
+            let input = document.getElementById("campoInput");
+            let valore = input.value;
+            if (valore === "") {
+                alert("Per favore, scrivi qualcosa prima di aggiungere!");
+                return;
+            }
+            anagrafica.push(valore);
+            localStorage.setItem("datiSalvati", JSON.stringify(anagrafica));
+            input.value = "";
+            document.getElementById("messaggio").innerHTML = "Hai inserito: <b>" + valore + "</b>";
+        }
+    </script>
+</body>
+</html>
